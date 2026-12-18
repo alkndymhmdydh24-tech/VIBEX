@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator profile document with no PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching the document ID." },
+        "displayName": { "type": "string", "description": "Creator display name (1..50 chars)." },
+        "username": { "type": "string", "description": "Unique-style handle without @ (2..32 chars)." },
+        "bio": { "type": "string", "description": "Optional creator biography (0..200 chars)." },
+        "avatarUrl": { "type": "string", "description": "Optional avatar URL or resource key." },
+        "publicProfile": { "type": "boolean", "description": "Visibility flag for creator discovery list queries." },
+        "followersCount": { "type": "integer", "description": "Non-negative follower count." },
+        "followingCount": { "type": "integer", "description": "Non-negative following count." },
+        "likesCount": { "type": "integer", "description": "Non-negative total likes received." },
+        "videosCount": { "type": "integer", "description": "Non-negative published video count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated on edits." }
+      },
+      "required": ["userId", "displayName", "username", "publicProfile", "followersCount", "followingCount", "likesCount", "videosCount", "createdAt", "updatedAt"]
+    },
+    "UserPrivateSettings": {
+      "title": "UserPrivateSettings",
+      "description": "Private per-user settings and email isolated from public profiles.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "email": { "type": "string", "description": "Optional private account email." },
+        "notificationsEnabled": { "type": "boolean", "description": "Whether activity notifications are enabled." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["ownerUid", "notificationsEnabled", "updatedAt"]
+    },
+    "VideoPost": {
+      "title": "VideoPost",
+      "description": "Short vertical video metadata published by a creator.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "creatorName": { "type": "string", "description": "Denormalized creator display name." },
+        "creatorUsername": { "type": "string", "description": "Denormalized creator username." },
+        "creatorAvatarUrl": { "type": "string", "description": "Optional denormalized creator avatar URL." },
+        "videoUrl": { "type": "string", "description": "Playback URL or local media URI." },
+        "coverUrl": { "type": "string", "description": "Optional cover thumbnail URL or bundled drawable key." },
+        "caption": { "type": "string", "description": "Video description caption (0..300 chars)." },
+        "hashtags": { "type": "array", "description": "Up to 10 hashtag strings." },
+        "musicTitle": { "type": "string", "description": "Audio/music track label." },
+        "visibility": { "type": "string", "enum": ["public", "private"], "description": "Video visibility state." },
+        "likesCount": { "type": "integer", "description": "Non-negative likes counter." },
+        "commentsCount": { "type": "integer", "description": "Non-negative comments counter." },
+        "sharesCount": { "type": "integer", "description": "Non-negative shares counter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["ownerId", "creatorName", "creatorUsername", "videoUrl", "caption", "hashtags", "musicTitle", "visibility", "likesCount", "commentsCount", "sharesCount", "createdAt", "updatedAt"]
+    },
+    "VideoLike": {
+      "title": "VideoLike",
+      "description": "Per-user like marker on a video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the user who liked the video." },
+        "videoId": { "type": "string", "description": "Liked video document ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Public comment posted on a video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "description": "Parent video document ID." },
+        "authorId": { "type": "string", "description": "Comment author UID." },
+        "authorName": { "type": "string", "description": "Denormalized author display name." },
+        "authorUsername": { "type": "string", "description": "Denormalized author username." },
+        "authorAvatarUrl": { "type": "string", "description": "Optional denormalized author avatar URL." },
+        "text": { "type": "string", "description": "Comment body text (1..500 chars)." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Visibility state." },
+        "likesCount": { "type": "integer", "description": "Non-negative comment likes counter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["videoId", "authorId", "authorName", "authorUsername", "text", "visibility", "likesCount", "createdAt"]
+    },
+    "FollowRelation": {
+      "title": "FollowRelation",
+      "description": "Follow edge document keyed as followerId_followedId.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "description": "UID of follower." },
+        "followedId": { "type": "string", "description": "UID of creator being followed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["followerId", "followedId", "createdAt"]
+    },
+    "ActivityNotification": {
+      "title": "ActivityNotification",
+      "description": "Activity inbox notification for likes, comments, and new followers.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "description": "Recipient user UID." },
+        "actorId": { "type": "string", "description": "Actor user UID who triggered the event." },
+        "actorName": { "type": "string", "description": "Display name of the actor." },
+        "actorAvatarUrl": { "type": "string", "description": "Optional avatar URL of the actor." },
+        "type": { "type": "string", "enum": ["LIKE", "COMMENT", "FOLLOW", "SYSTEM"], "description": "Notification type." },
+        "message": { "type": "string", "description": "Arabic notification body message." },
+        "videoId": { "type": "string", "description": "Optional related video ID." },
+        "videoCoverUrl": { "type": "string", "description": "Optional related video cover thumbnail." },
+        "read": { "type": "boolean", "description": "Read status flag." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["recipientId", "actorId", "actorName", "type", "message", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public creator profiles without PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateSettings" },
+      "description": "Owner-only private settings and account email."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoPost" },
+      "description": "Short vertical videos for the feed, discovery, and profiles."
+    },
+    "/videos/{videoId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/VideoLike" },
+      "description": "Per-user likes on a video."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/VideoComment" },
+      "description": "Comments posted on a video."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowRelation" },
+      "description": "Follow relationships keyed by followerId_followedId."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ActivityNotification" },
+      "description": "User activity notifications."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<resources>
+    <string name="app_name">VIBEX</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_discover">استكشف</string>
+    <string name="nav_upload">نشر</string>
+    <string name="nav_inbox">الوارد</string>
+    <string name="nav_profile">حسابي</string>
+
+    <string name="auth_headline">اصنع لحظتك.\nشارك إبداعك.</string>
+    <string name="auth_subtitle">منصة الفيديو القصير العربية بتجربة مشاهدة سريعة وتفاعل لحظي</string>
+    <string name="auth_sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="auth_privacy_note">يتم تأمين حسابك وبياناتك عبر Firebase Authentication و Cloud Firestore</string>
+    <string name="auth_cancelled">تم إلغاء تسجيل الدخول. يرجى المحاولة مجدداً.</string>
+
+    <string name="feed_for_you">لك</string>
+    <string name="feed_following">أتابعهم</string>
+    <string name="feed_empty_title">لا توجد فيديوهات بعد</string>
+    <string name="feed_empty_following">ابدأ بمتابعة المبدعين لظهور فيديوهاتهم هنا</string>
+    <string name="feed_empty_action">نشر أول فيديو</string>
+    <string name="feed_seed_button">تحميل مقاطع مميزة</string>
+    <string name="feed_follow">متابعة</string>
+    <string name="feed_following_btn">متابع</string>
+    <string name="feed_share_title">مشاركة الفيديو عبر VIBEX</string>
+    <string name="feed_comments_title">التعليقات</string>
+    <string name="feed_comment_hint">اكتب تعليقاً...</string>
+    <string name="feed_comments_empty">كن أول من يعلق على هذا الفيديو</string>
+    <string name="feed_delete_video">حذف الفيديو</string>
+    <string name="feed_delete_confirm_title">تأكيد الحذف</string>
+    <string name="feed_delete_confirm_body">هل تريد حذف هذا الفيديو نهائياً؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_publish">نشر الفيديو</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+
+    <string name="discover_search_hint">ابحث عن مبدعين، فيديوهات أو وسوم...</string>
+    <string name="discover_trending_hashtags">الوسوم الرائجة</string>
+    <string name="discover_creators">مبدعون مقترحون</string>
+    <string name="discover_popular_videos">الأكثر رواجاً</string>
+    <string name="discover_no_results">لا توجد نتائج مطابقة لبحثك</string>
+    <string name="discover_all">الكل</string>
+
+    <string name="upload_title">إنشاء فيديو جديد</string>
+    <string name="upload_pick_gallery">اختيار من المعرض</string>
+    <string name="upload_record_camera">تصوير بالكاميرا</string>
+    <string name="upload_pick_cover">اختيار صورة غلاف</string>
+    <string name="upload_caption_label">الوصف</string>
+    <string name="upload_caption_hint">أضف وصفاً جذاباً لفيديوك...</string>
+    <string name="upload_hashtags_label">الوسوم (هاشتاق)</string>
+    <string name="upload_hashtags_hint">مثال: السعودية، سفر، تقنية</string>
+    <string name="upload_music_label">الموسيقى / الصوت</string>
+    <string name="upload_music_hint">الصوت الأصلي</string>
+    <string name="upload_visibility_label">الخصوصية</string>
+    <string name="upload_visibility_public">عام للجميع</string>
+    <string name="upload_visibility_private">خاص بي</string>
+    <string name="upload_storage_note">ملاحظة: يتم حفظ بيانات الفيديو في Cloud Firestore فوراً، ولرفع ملفات الفيديو السحابية بين الأجهزة يرجى تفعيل Firebase Storage في لوحة Firebase.</string>
+    <string name="upload_success">تم نشر الفيديو بنجاح!</string>
+    <string name="upload_missing_video">يرجى اختيار فيديو من المعرض أو تصويره أو استخدام مقطع تجريبي</string>
+    <string name="upload_use_demo">استخدام رابط فيديو جاهز</string>
+    <string name="upload_camera_denied">تم رفض إذن الكاميرا. يمكنك تفعيله من إعدادات التطبيق لتصوير الفيديو.</string>
+
+    <string name="inbox_title">الإشعارات والنشاط</string>
+    <string name="inbox_mark_all">تحديد الكل كمقروء</string>
+    <string name="inbox_empty_title">صندوق الوارد فارغ</string>
+    <string name="inbox_empty_subtitle">ستظهر هنا الإعجابات والتعليقات والمتابعات الجديدة لحظة وصولها</string>
+    <string name="inbox_filter_all">الكل</string>
+    <string name="inbox_filter_likes">إعجابات</string>
+    <string name="inbox_filter_comments">تعليقات</string>
+    <string name="inbox_filter_follows">متابعات</string>
+
+    <string name="profile_edit">تعديل الملف</string>
+    <string name="profile_followers">متابعون</string>
+    <string name="profile_following">يتابع</string>
+    <string name="profile_likes">إعجابات</string>
+    <string name="profile_tab_videos">فيديوهاتي</string>
+    <string name="profile_tab_liked">المفضلة</string>
+    <string name="profile_empty_videos">لم تنشر أي فيديوهات بعد</string>
+    <string name="profile_edit_title">تعديل الملف الشخصي</string>
+    <string name="profile_name_label">الاسم المعروض</string>
+    <string name="profile_username_label">اسم المستخدم</string>
+    <string name="profile_bio_label">النبذة التعريفية</string>
+    <string name="profile_avatar_change">تغيير صورة الملف</string>
+    <string name="profile_saved">تم تحديث الملف الشخصي بنجاح</string>
+    <string name="profile_settings_notifications">تفعيل إشعارات النشاط</string>
+</resources>

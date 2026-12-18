@@ -1,0 +1,6 @@
+{
+  "name": "VIBEX",
+  "description": "تطبيق فيديو قصير عربي بتصميم داكن ودعم كامل للغة العربية (RTL) مع بث رأسي وتفاعل ومشاركة وملفات شخصية متصلة بـ Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
